@@ -3,8 +3,6 @@
 @theme inline {
   --color-primary: #06f9d0;
   --color-background-light: #EEF6F6; /* Clear Day */
-  --color-background-dark: #0f231f;
-  
   --color-nordic-dark: #19322F;
   --color-nordic-muted: #5C706D;
   --color-mosque: #006655;
@@ -26,6 +24,7 @@ body {
   font-family: var(--font-display);
   background-color: var(--color-background-light);
   color: var(--color-nordic-dark);
+  color-scheme: light;
 }
 
 
