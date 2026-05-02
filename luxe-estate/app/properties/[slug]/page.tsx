@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import MapClientWrapper from "../../components/MapClientWrapper";
+import PropertyGallery from "../../components/PropertyGallery";
 import { notFound } from "next/navigation";
 import type { Property, PropertyImage } from "../../../lib/supabase/types";
 
@@ -89,36 +90,7 @@ export default async function PropertyDetailsPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
           
           <div className="lg:col-span-8 space-y-4">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-xl shadow-sm group">
-              <img 
-                alt={property.title} 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                src={primaryImage} 
-              />
-              <div className="absolute top-4 left-4 flex gap-2">
-                {property.is_featured === "TRUE" && (
-                  <span className="bg-mosque text-white text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">Premium</span>
-                )}
-                {property.is_new && (
-                  <span className="bg-white/90 backdrop-blur text-nordic text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">New</span>
-                )}
-                <span className="bg-white/90 backdrop-blur text-nordic text-xs font-medium px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">{property.status}</span>
-              </div>
-              <button className="absolute bottom-4 right-4 bg-white/90 hover:bg-white text-nordic px-4 py-2 rounded-lg text-sm font-medium shadow-lg backdrop-blur transition-all flex items-center gap-2">
-                <span className="material-icons text-sm">grid_view</span>
-                View All Photos
-              </button>
-            </div>
-            
-            {secondaryImages.length > 0 && (
-              <div className="flex gap-4 overflow-x-auto scrollbar-hide pb-2 snap-x">
-                {secondaryImages.map((imgUrl, idx) => (
-                  <div key={idx} className="flex-none w-48 aspect-[4/3] rounded-lg overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity snap-start">
-                    <img alt={`Property Image ${idx + 1}`} className="w-full h-full object-cover" src={imgUrl} />
-                  </div>
-                ))}
-              </div>
-            )}
+            <PropertyGallery property={property} primaryImage={primaryImage} secondaryImages={secondaryImages} />
           </div>
 
           <div className="lg:col-span-4 relative">
