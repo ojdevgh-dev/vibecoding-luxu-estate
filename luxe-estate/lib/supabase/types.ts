@@ -11,7 +11,7 @@ export type Property = {
   baths: number;
   area: number;
   image_url: string;
-  is_featured: boolean;
+  is_featured: "TRUE" | "FALSE" | "NULL";
   is_new: boolean;
   status: PropertyStatus;
   type: PropertyType;

@@ -20,14 +20,14 @@ export default async function Home({
   const { data: featuredProperties } = await supabase
     .from("properties")
     .select("*")
-    .eq("is_featured", true)
+    .eq("is_featured", "TRUE")
     .order("created_at", { ascending: true });
 
   // Fetch paginated market properties with total count
   const { data: marketProperties, count } = await supabase
     .from("properties")
     .select("*", { count: "exact" })
-    .eq("is_featured", false)
+    .eq("is_featured", "FALSE")
     .order("created_at", { ascending: true })
     .range(offset, offset + PAGE_SIZE - 1);
 
