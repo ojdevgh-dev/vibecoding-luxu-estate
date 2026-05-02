@@ -1,8 +1,9 @@
 import type { Property } from "../../lib/supabase/types";
+import Link from "next/link";
 
 export default function MarketPropertyCard({ property }: { property: Property }) {
   return (
-    <article className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col">
+    <Link href={`/properties/${property.slug}`} className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col block">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           alt={property.title}
@@ -47,6 +48,6 @@ export default function MarketPropertyCard({ property }: { property: Property })
           </div>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

@@ -1,8 +1,18 @@
 export type PropertyStatus = "FOR SALE" | "FOR RENT" | "SOLD";
 export type PropertyType = "House" | "Apartment" | "Villa" | "Penthouse";
 
+export type PropertyImage = {
+  id: string;
+  property_id: string;
+  url: string;
+  is_primary: boolean;
+  display_order: number;
+  created_at: string;
+};
+
 export type Property = {
   id: string;
+  slug: string;
   title: string;
   location: string;
   price: number;
@@ -16,4 +26,5 @@ export type Property = {
   status: PropertyStatus;
   type: PropertyType;
   created_at: string;
+  property_images?: PropertyImage[];
 };
