@@ -10,7 +10,7 @@ export default function MarketPropertyCard({ property }: { property: Property })
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           src={property.image_url}
         />
-        <button className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark">
+        <button className="absolute top-3 right-3 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center hover:bg-mosque hover:text-white transition-colors text-nordic-dark shadow-sm">
           <span className="material-icons text-lg">favorite_border</span>
         </button>
         <div

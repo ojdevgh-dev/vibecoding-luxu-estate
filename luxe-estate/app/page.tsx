@@ -2,6 +2,8 @@ import Navbar from "./components/Navbar";
 import FeaturedPropertyCard from "./components/FeaturedPropertyCard";
 import MarketPropertyCard from "./components/MarketPropertyCard";
 import Pagination from "./components/Pagination";
+import SearchSection from "./components/SearchSection";
+import StatusFilter from "./components/StatusFilter";
 import { supabase } from "../lib/supabase/server";
 import type { Property } from "../lib/supabase/types";
 
@@ -10,26 +12,76 @@ const PAGE_SIZE = 8;
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ [key: string]: string | undefined }>;
 }) {
-  const { page: pageParam } = await searchParams;
+  const params = await searchParams;
+  
+  const pageParam = params.page;
   const currentPage = Math.max(1, parseInt(pageParam ?? "1", 10));
   const offset = (currentPage - 1) * PAGE_SIZE;
 
-  // Fetch featured properties (all, no pagination)
-  const { data: featuredProperties } = await supabase
-    .from("properties")
-    .select("*")
-    .eq("is_featured", "TRUE")
-    .order("created_at", { ascending: true });
+  // Extract filters
+  const q = params.q;
+  const type = params.type;
+  const minPrice = params.minPrice;
+  const maxPrice = params.maxPrice;
+  const beds = params.beds;
+  const baths = params.baths;
+  const status = params.status;
 
-  // Fetch paginated market properties with total count
-  const { data: marketProperties, count } = await supabase
+  const hasActiveFilters = Boolean(
+    q || 
+    (type && type !== "Any Type" && type !== "All") || 
+    minPrice || 
+    maxPrice || 
+    beds || 
+    baths || 
+    (status && status !== "All")
+  );
+
+  // Build Market Properties Query
+  let query = supabase
     .from("properties")
     .select("*", { count: "exact" })
     .eq("is_featured", "FALSE")
     .order("created_at", { ascending: true })
     .range(offset, offset + PAGE_SIZE - 1);
+
+  if (q) {
+    // Filter by title or location
+    query = query.or(`title.ilike.%${q}%,location.ilike.%${q}%`);
+  }
+  if (type && type !== "Any Type" && type !== "All") {
+    query = query.eq("type", type);
+  }
+  if (minPrice) {
+    query = query.gte("price", parseInt(minPrice, 10));
+  }
+  if (maxPrice) {
+    query = query.lte("price", parseInt(maxPrice, 10));
+  }
+  if (beds) {
+    query = query.gte("beds", parseInt(beds, 10));
+  }
+  if (baths) {
+    query = query.gte("baths", parseInt(baths, 10));
+  }
+  if (status && status !== "All") {
+    query = query.eq("status", status);
+  }
+
+  const { data: marketProperties, count } = await query;
+
+  // Fetch featured properties (all, no pagination) only if no filters are active
+  let featuredProperties: Property[] | null = null;
+  if (!hasActiveFilters) {
+    const { data } = await supabase
+      .from("properties")
+      .select("*")
+      .eq("is_featured", "TRUE")
+      .order("created_at", { ascending: true });
+    featuredProperties = data as Property[];
+  }
 
   const totalPages = Math.ceil((count ?? 0) / PAGE_SIZE);
 
@@ -47,98 +99,68 @@ export default async function Home({
               </span>
               .
             </h1>
-            <div className="relative group max-w-2xl mx-auto">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <span className="material-icons text-nordic-muted text-2xl group-focus-within:text-mosque transition-colors">
-                  search
-                </span>
-              </div>
-              <input
-                className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white transition-all text-lg outline-none"
-                placeholder="Search by city, neighborhood, or address..."
-                type="text"
-              />
-              <button className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20">
-                Search
-              </button>
-            </div>
-            <div className="flex items-center justify-center gap-3 overflow-x-auto hide-scroll py-2 px-4 -mx-4">
-              <button className="whitespace-nowrap px-5 py-2 rounded-full bg-nordic-dark text-white text-sm font-medium shadow-lg shadow-nordic-dark/10 transition-transform hover:-translate-y-0.5">
-                All
-              </button>
-              <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
-                House
-              </button>
-              <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
-                Apartment
-              </button>
-              <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
-                Villa
-              </button>
-              <button className="whitespace-nowrap px-5 py-2 rounded-full bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 text-sm font-medium transition-all hover:bg-mosque/5">
-                Penthouse
-              </button>
-              <div className="w-px h-6 bg-nordic-dark/10 mx-2"></div>
-              <button className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors">
-                <span className="material-icons text-base">tune</span> Filters
-              </button>
-            </div>
+            <SearchSection />
           </div>
         </section>
 
-        <section className="mb-16">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <h2 className="text-2xl font-light text-nordic-dark">
-                Featured Collections
-              </h2>
-              <p className="text-nordic-muted mt-1 text-sm">
-                Curated properties for the discerning eye.
-              </p>
+        {!hasActiveFilters && featuredProperties && featuredProperties.length > 0 && (
+          <section className="mb-16">
+            <div className="flex items-end justify-between mb-8">
+              <div>
+                <h2 className="text-2xl font-light text-nordic-dark">
+                  Featured Collections
+                </h2>
+                <p className="text-nordic-muted mt-1 text-sm">
+                  Curated properties for the discerning eye.
+                </p>
+              </div>
+              <a
+                className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity"
+                href="#"
+              >
+                View all <span className="material-icons text-sm">arrow_forward</span>
+              </a>
             </div>
-            <a
-              className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity"
-              href="#"
-            >
-              View all <span className="material-icons text-sm">arrow_forward</span>
-            </a>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {(featuredProperties as Property[])?.map((property) => (
-              <FeaturedPropertyCard key={property.id} property={property} />
-            ))}
-          </div>
-        </section>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {featuredProperties.map((property) => (
+                <FeaturedPropertyCard key={property.id} property={property} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section>
           <div className="flex items-end justify-between mb-8">
             <div>
               <h2 className="text-2xl font-light text-nordic-dark">
-                New in Market
+                {hasActiveFilters ? "Search Results" : "New in Market"}
               </h2>
               <p className="text-nordic-muted mt-1 text-sm">
-                Fresh opportunities added this week.
+                {hasActiveFilters 
+                  ? `Found ${count || 0} properties matching your criteria.`
+                  : "Fresh opportunities added this week."}
               </p>
             </div>
-            <div className="hidden md:flex bg-white p-1 rounded-lg">
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">
-                All
-              </button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">
-                Buy
-              </button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">
-                Rent
-              </button>
+            <StatusFilter />
+          </div>
+          
+          {marketProperties && marketProperties.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {(marketProperties as Property[]).map((property) => (
+                <MarketPropertyCard key={property.id} property={property} />
+              ))}
             </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {(marketProperties as Property[])?.map((property) => (
-              <MarketPropertyCard key={property.id} property={property} />
-            ))}
-          </div>
+          ) : (
+            <div className="py-20 text-center bg-white rounded-xl shadow-soft">
+              <span className="material-icons text-4xl text-nordic-muted/50 mb-4 block">search_off</span>
+              <h3 className="text-xl font-medium text-nordic-dark">No properties found</h3>
+              <p className="text-nordic-muted mt-2">Try adjusting your filters or search criteria.</p>
+            </div>
+          )}
 
-          <Pagination currentPage={currentPage} totalPages={totalPages} />
+          {totalPages > 1 && (
+            <Pagination currentPage={currentPage} totalPages={totalPages} />
+          )}
         </section>
       </main>
     </>
