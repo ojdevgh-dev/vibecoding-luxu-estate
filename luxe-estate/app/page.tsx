@@ -6,6 +6,9 @@ import SearchSection from "./components/SearchSection";
 import StatusFilter from "./components/StatusFilter";
 import { supabase } from "../lib/supabase/server";
 import type { Property } from "../lib/supabase/types";
+import { cookies } from "next/headers";
+import { getDictionary } from "../lib/i18n/dictionaries";
+import { i18n, Locale } from "../lib/i18n/config";
 
 const PAGE_SIZE = 8;
 
@@ -15,6 +18,11 @@ export default async function Home({
   searchParams: Promise<{ [key: string]: string | undefined }>;
 }) {
   const params = await searchParams;
+  
+  const cookieStore = await cookies();
+  const localeCookie = cookieStore.get('NEXT_LOCALE')?.value as Locale | undefined;
+  const locale = localeCookie && i18n.locales.includes(localeCookie) ? localeCookie : i18n.defaultLocale;
+  const dictionary = await getDictionary(locale);
   
   const pageParam = params.page;
   const currentPage = Math.max(1, parseInt(pageParam ?? "1", 10));
@@ -92,9 +100,9 @@ export default async function Home({
         <section className="py-12 md:py-16">
           <div className="max-w-3xl mx-auto text-center space-y-8">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-nordic-dark leading-tight">
-              Find your{" "}
+              {dictionary.home.heroTitle}{" "}
               <span className="relative inline-block">
-                <span className="relative z-10 font-medium">sanctuary</span>
+                <span className="relative z-10 font-medium">{dictionary.home.heroSanctuary}</span>
                 <span className="absolute bottom-2 left-0 w-full h-3 bg-mosque/20 -rotate-1 z-0"></span>
               </span>
               .
@@ -108,17 +116,17 @@ export default async function Home({
             <div className="flex items-end justify-between mb-8">
               <div>
                 <h2 className="text-2xl font-light text-nordic-dark">
-                  Featured Collections
+                  {dictionary.home.featuredTitle}
                 </h2>
                 <p className="text-nordic-muted mt-1 text-sm">
-                  Curated properties for the discerning eye.
+                  {dictionary.home.featuredSubtitle}
                 </p>
               </div>
               <a
                 className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity"
                 href="#"
               >
-                View all <span className="material-icons text-sm">arrow_forward</span>
+                {dictionary.home.viewAll} <span className="material-icons text-sm">arrow_forward</span>
               </a>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -133,12 +141,12 @@ export default async function Home({
           <div className="flex items-end justify-between mb-8">
             <div>
               <h2 className="text-2xl font-light text-nordic-dark">
-                {hasActiveFilters ? "Search Results" : "New in Market"}
+                {hasActiveFilters ? dictionary.home.searchResults : dictionary.home.newInMarket}
               </h2>
               <p className="text-nordic-muted mt-1 text-sm">
                 {hasActiveFilters 
-                  ? `Found ${count || 0} properties matching your criteria.`
-                  : "Fresh opportunities added this week."}
+                  ? dictionary.home.foundProperties.replace('{count}', (count || 0).toString())
+                  : dictionary.home.freshOpportunities}
               </p>
             </div>
             <StatusFilter />
@@ -153,8 +161,8 @@ export default async function Home({
           ) : (
             <div className="py-20 text-center bg-white rounded-xl shadow-soft">
               <span className="material-icons text-4xl text-nordic-muted/50 mb-4 block">search_off</span>
-              <h3 className="text-xl font-medium text-nordic-dark">No properties found</h3>
-              <p className="text-nordic-muted mt-2">Try adjusting your filters or search criteria.</p>
+              <h3 className="text-xl font-medium text-nordic-dark">{dictionary.home.noPropertiesTitle}</h3>
+              <p className="text-nordic-muted mt-2">{dictionary.home.noPropertiesDesc}</p>
             </div>
           )}
 

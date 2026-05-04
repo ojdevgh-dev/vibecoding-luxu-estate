@@ -1,7 +1,12 @@
+"use client";
+
 import type { Property } from "../../lib/supabase/types";
 import Link from "next/link";
+import { useTranslation } from "./LanguageProvider";
 
 export default function MarketPropertyCard({ property }: { property: Property }) {
+  const { dictionary } = useTranslation();
+
   return (
     <Link href={`/properties/${property.slug}`} className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col block">
       <div className="relative aspect-[4/3] overflow-hidden">
@@ -14,10 +19,10 @@ export default function MarketPropertyCard({ property }: { property: Property })
           <span className="material-icons text-lg">favorite_border</span>
         </button>
         <div
-          className={`absolute bottom-3 left-3 text-white text-xs font-bold px-2 py-1 rounded ${property.status === "FOR SALE" ? "bg-nordic-dark/90" : "bg-mosque/90"
+          className={`absolute bottom-3 left-3 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider ${property.status === "FOR SALE" ? "bg-nordic-dark/90" : "bg-mosque/90"
             }`}
         >
-          {property.status}
+          {property.status === "FOR SALE" ? dictionary.statusFilter.sale : dictionary.statusFilter.rent}
         </div>
       </div>
       <div className="p-4 flex flex-col flex-grow">
@@ -25,7 +30,7 @@ export default function MarketPropertyCard({ property }: { property: Property })
           <h3 className="font-bold text-lg text-nordic-dark">
             ${property.price.toLocaleString()}
             {property.price_per_month && (
-              <span className="text-sm font-normal text-nordic-muted">/mo</span>
+              <span className="text-sm font-normal text-nordic-muted">{dictionary.propertyCard.perMonth}</span>
             )}
           </h3>
         </div>

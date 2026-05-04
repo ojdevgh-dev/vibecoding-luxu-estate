@@ -1,4 +1,11 @@
+"use client";
+
+import LanguageSelector from "./LanguageSelector";
+import { useTranslation } from "./LanguageProvider";
+
 export default function Navbar() {
+  const { dictionary } = useTranslation();
+
   return (
     <nav className="sticky top-0 z-50 bg-background-light/95 backdrop-blur-md border-b border-nordic-dark/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,28 +23,29 @@ export default function Navbar() {
               className="text-mosque font-medium text-sm border-b-2 border-mosque px-1 py-1"
               href="#"
             >
-              Buy
+              {dictionary.navbar.buy}
             </a>
             <a
               className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all"
               href="#"
             >
-              Rent
+              {dictionary.navbar.rent}
             </a>
             <a
               className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all"
               href="#"
             >
-              Sell
+              {dictionary.navbar.sell}
             </a>
             <a
               className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all"
               href="#"
             >
-              Saved Homes
+              {dictionary.navbar.savedHomes}
             </a>
           </div>
           <div className="flex items-center space-x-6">
+            <LanguageSelector />
             <button className="text-nordic-dark hover:text-mosque transition-colors">
               <span className="material-icons">search</span>
             </button>
@@ -63,25 +71,25 @@ export default function Navbar() {
             className="block px-3 py-2 rounded-md text-base font-medium text-mosque bg-mosque/10"
             href="#"
           >
-            Buy
+            {dictionary.navbar.buy}
           </a>
           <a
             className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5"
             href="#"
           >
-            Rent
+            {dictionary.navbar.rent}
           </a>
           <a
             className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5"
             href="#"
           >
-            Sell
+            {dictionary.navbar.sell}
           </a>
           <a
             className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5"
             href="#"
           >
-            Saved Homes
+            {dictionary.navbar.savedHomes}
           </a>
         </div>
       </div>

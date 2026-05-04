@@ -1,14 +1,16 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslation } from "./LanguageProvider";
 
 export default function StatusFilter() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { dictionary } = useTranslation();
 
   const currentStatus = searchParams.get("status") || "All";
 
-  const handleStatusSelect = (status: string) => {
+  const handleStatusChange = (status: string) => {
     const params = new URLSearchParams(searchParams.toString());
     if (status && status !== "All") {
       params.set("status", status);
@@ -19,23 +21,23 @@ export default function StatusFilter() {
     router.push(`/?${params.toString()}`);
   };
 
-  const options = [
-    { label: "All", value: "All" },
-    { label: "Buy", value: "FOR SALE" },
-    { label: "Rent", value: "FOR RENT" },
+  const statusOptions = [
+    { id: "All", label: dictionary.statusFilter.all },
+    { id: "FOR SALE", label: dictionary.statusFilter.sale },
+    { id: "FOR RENT", label: dictionary.statusFilter.rent }
   ];
 
   return (
-    <div className="hidden md:flex bg-white p-1 rounded-lg">
-      {options.map((option) => {
-        const isSelected = currentStatus === option.value;
+    <div className="flex bg-clear-day p-1 rounded-xl border border-nordic-dark/5">
+      {statusOptions.map((option) => {
+        const isSelected = currentStatus === option.id;
         return (
           <button
-            key={option.value}
-            onClick={() => handleStatusSelect(option.value)}
-            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
+            key={option.id}
+            onClick={() => handleStatusChange(option.id)}
+            className={`px-6 py-2 rounded-lg text-sm font-semibold transition-all ${
               isSelected
-                ? "bg-nordic-dark text-white shadow-sm"
+                ? "bg-white text-mosque shadow-sm"
                 : "text-nordic-muted hover:text-nordic-dark"
             }`}
           >

@@ -1,0 +1,88 @@
+{
+  "navbar": {
+    "buy": "Buy",
+    "rent": "Rent",
+    "sell": "Sell",
+    "savedHomes": "Saved Homes"
+  },
+  "home": {
+    "heroTitle": "Find your",
+    "heroSanctuary": "sanctuary",
+    "featuredTitle": "Featured Collections",
+    "featuredSubtitle": "Curated properties for the discerning eye.",
+    "viewAll": "View all",
+    "searchResults": "Search Results",
+    "newInMarket": "New in Market",
+    "foundProperties": "Found {count} properties matching your criteria.",
+    "freshOpportunities": "Fresh opportunities added this week.",
+    "noPropertiesTitle": "No properties found",
+    "noPropertiesDesc": "Try adjusting your filters or search criteria."
+  },
+  "propertyDetails": {
+    "topRatedAgent": "Top Rated Agent",
+    "scheduleVisit": "Schedule Visit",
+    "contactAgent": "Contact Agent",
+    "propertyFeatures": "Property Features",
+    "squareMeters": "Square Meters",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "garage": "Garage",
+    "aboutThisHome": "About this home",
+    "description": "Experience modern luxury in this architecturally stunning home located in the heart of {location}. Designed with an emphasis on indoor-outdoor living, the residence features floor-to-ceiling glass walls that flood the interiors with natural light.",
+    "readMore": "Read more",
+    "amenities": "Amenities",
+    "amenitySmartHome": "Smart Home System",
+    "amenityPool": "Swimming Pool",
+    "amenityHeating": "Central Heating & Cooling",
+    "amenityEV": "Electric Vehicle Charging",
+    "estimatedPayment": "Estimated Payment",
+    "startingFrom": "Starting from",
+    "withDownPayment": "with 20% down",
+    "calculateMortgage": "Calculate Mortgage",
+    "home": "Home"
+  },
+  "filters": {
+    "title": "Filters",
+    "locationLabel": "Location",
+    "locationPlaceholder": "City, neighborhood, or address",
+    "priceRange": "Price Range",
+    "minPrice": "Min Price",
+    "maxPrice": "Max Price",
+    "propertyType": "Property Type",
+    "anyType": "Any Type",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "amenities": "Amenities & Features",
+    "clearAll": "Clear all filters",
+    "apply": "Apply Filters",
+    "any": "Any",
+    "searchPlaceholder": "Search by city, neighborhood, or address..."
+  },
+  "common": {
+    "search": "Search",
+    "all": "All",
+    "house": "House",
+    "apartment": "Apartment",
+    "villa": "Villa",
+    "penthouse": "Penthouse",
+    "condo": "Condo",
+    "townhouse": "Townhouse",
+    "gym": "Gym",
+    "parking": "Parking",
+    "ac": "Air Conditioning",
+    "wifi": "High-speed Wifi",
+    "patio": "Patio / Terrace"
+  },
+  "statusFilter": {
+    "all": "All Status",
+    "sale": "For Sale",
+    "rent": "For Rent"
+  },
+  "propertyCard": {
+    "exclusive": "Exclusive",
+    "newArrival": "New Arrival",
+    "beds": "Beds",
+    "baths": "Baths",
+    "perMonth": "/mo"
+  }
+}

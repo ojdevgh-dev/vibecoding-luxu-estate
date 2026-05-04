@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslation } from "./LanguageProvider";
 
 export default function FiltersModal() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { dictionary } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   // Form State
@@ -63,7 +65,6 @@ export default function FiltersModal() {
     setBeds(0);
     setBaths(0);
     
-    // Clear URL params except page maybe? No, clear all filter params.
     const params = new URLSearchParams(searchParams.toString());
     params.delete("q");
     params.delete("minPrice");
@@ -83,7 +84,7 @@ export default function FiltersModal() {
         onClick={() => setIsOpen(true)}
         className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors"
       >
-        <span className="material-icons text-base">tune</span> Filters
+        <span className="material-icons text-base">tune</span> {dictionary.filters.title}
       </button>
 
       {isOpen && (
@@ -99,7 +100,7 @@ export default function FiltersModal() {
             {/* Header */}
             <header className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-white sticky top-0 z-30">
               <h1 className="text-2xl font-semibold tracking-tight text-nordic-dark">
-                Filters
+                {dictionary.filters.title}
               </h1>
               <button
                 onClick={() => setIsOpen(false)}
@@ -114,7 +115,7 @@ export default function FiltersModal() {
               {/* Section 1: Location */}
               <section>
                 <label className="block text-xs font-semibold text-nordic-muted uppercase tracking-wider mb-3">
-                  Location
+                  {dictionary.filters.locationLabel}
                 </label>
                 <div className="relative group">
                   <span className="material-icons absolute left-4 top-3.5 text-nordic-muted/60 group-focus-within:text-mosque transition-colors">
@@ -124,7 +125,7 @@ export default function FiltersModal() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     className="w-full pl-12 pr-4 py-3 bg-clear-day border-0 rounded-lg text-nordic-dark placeholder-nordic-muted focus:ring-2 focus:ring-mosque focus:bg-white transition-all shadow-sm outline-none"
-                    placeholder="City, neighborhood, or address"
+                    placeholder={dictionary.filters.locationPlaceholder}
                     type="text"
                   />
                 </div>
@@ -134,13 +135,13 @@ export default function FiltersModal() {
               <section>
                 <div className="flex justify-between items-end mb-4">
                   <label className="block text-xs font-semibold text-nordic-muted uppercase tracking-wider">
-                    Price Range
+                    {dictionary.filters.priceRange}
                   </label>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-clear-day p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
                     <label className="block text-[10px] text-nordic-muted uppercase font-medium mb-1">
-                      Min Price
+                      {dictionary.filters.minPrice}
                     </label>
                     <div className="flex items-center">
                       <span className="text-nordic-muted/60 mr-1">$</span>
@@ -155,7 +156,7 @@ export default function FiltersModal() {
                   </div>
                   <div className="bg-clear-day p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
                     <label className="block text-[10px] text-nordic-muted uppercase font-medium mb-1">
-                      Max Price
+                      {dictionary.filters.maxPrice}
                     </label>
                     <div className="flex items-center">
                       <span className="text-nordic-muted/60 mr-1">$</span>
@@ -164,7 +165,7 @@ export default function FiltersModal() {
                         onChange={(e) => setMaxPrice(e.target.value)}
                         className="w-full bg-transparent border-0 p-0 text-nordic-dark font-medium focus:ring-0 text-sm outline-none"
                         type="text"
-                        placeholder="Any"
+                        placeholder={dictionary.filters.any}
                       />
                     </div>
                   </div>
@@ -176,7 +177,7 @@ export default function FiltersModal() {
                 {/* Property Type */}
                 <div className="space-y-3">
                   <label className="block text-xs font-semibold text-nordic-muted uppercase tracking-wider">
-                    Property Type
+                    {dictionary.filters.propertyType}
                   </label>
                   <div className="relative">
                     <select
@@ -184,13 +185,13 @@ export default function FiltersModal() {
                       onChange={(e) => setType(e.target.value)}
                       className="w-full bg-clear-day border-0 rounded-lg py-3 pl-4 pr-10 text-nordic-dark appearance-none focus:ring-2 focus:ring-mosque cursor-pointer outline-none"
                     >
-                      <option>Any Type</option>
-                      <option>House</option>
-                      <option>Apartment</option>
-                      <option>Condo</option>
-                      <option>Townhouse</option>
-                      <option>Villa</option>
-                      <option>Penthouse</option>
+                      <option value="Any Type">{dictionary.filters.anyType}</option>
+                      <option value="House">{dictionary.common.house}</option>
+                      <option value="Apartment">{dictionary.common.apartment}</option>
+                      <option value="Condo">{dictionary.common.condo}</option>
+                      <option value="Townhouse">{dictionary.common.townhouse}</option>
+                      <option value="Villa">{dictionary.common.villa}</option>
+                      <option value="Penthouse">{dictionary.common.penthouse}</option>
                     </select>
                     <span className="material-icons absolute right-3 top-3 text-nordic-muted/60 pointer-events-none">
                       expand_more
@@ -203,7 +204,7 @@ export default function FiltersModal() {
                   {/* Beds */}
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium text-nordic-dark">
-                      Bedrooms
+                      {dictionary.filters.bedrooms}
                     </span>
                     <div className="flex items-center space-x-3 bg-clear-day rounded-full p-1">
                       <button 
@@ -213,7 +214,7 @@ export default function FiltersModal() {
                         <span className="material-icons text-base">remove</span>
                       </button>
                       <span className="text-sm font-semibold w-4 text-center">
-                        {beds > 0 ? `${beds}+` : 'Any'}
+                        {beds > 0 ? `${beds}+` : dictionary.filters.any}
                       </span>
                       <button 
                         onClick={() => setBeds(beds + 1)}
@@ -227,7 +228,7 @@ export default function FiltersModal() {
                   {/* Baths */}
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium text-nordic-dark">
-                      Bathrooms
+                      {dictionary.filters.bathrooms}
                     </span>
                     <div className="flex items-center space-x-3 bg-clear-day rounded-full p-1">
                       <button 
@@ -237,7 +238,7 @@ export default function FiltersModal() {
                         <span className="material-icons text-base">remove</span>
                       </button>
                       <span className="text-sm font-semibold w-4 text-center">
-                        {baths > 0 ? `${baths}+` : 'Any'}
+                        {baths > 0 ? `${baths}+` : dictionary.filters.any}
                       </span>
                       <button 
                         onClick={() => setBaths(baths + 1)}
@@ -253,49 +254,49 @@ export default function FiltersModal() {
               {/* Section 4: Amenities (UI Only) */}
               <section>
                 <label className="block text-xs font-semibold text-nordic-muted uppercase tracking-wider mb-4">
-                  Amenities & Features
+                  {dictionary.filters.amenities}
                 </label>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   <label className="cursor-pointer group relative">
                     <input className="peer sr-only" type="checkbox" />
                     <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-nordic-muted text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
                       <span className="material-icons text-lg text-nordic-muted/60 group-hover:text-nordic-muted peer-checked:text-mosque">pool</span>
-                      Swimming Pool
+                      {dictionary.propertyDetails.amenityPool}
                     </div>
                   </label>
                   <label className="cursor-pointer group">
                     <input className="peer sr-only" type="checkbox" />
                     <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-nordic-muted text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
                       <span className="material-icons text-lg text-nordic-muted/60 group-hover:text-nordic-muted peer-checked:text-mosque">fitness_center</span>
-                      Gym
+                      {dictionary.common.gym}
                     </div>
                   </label>
                   <label className="cursor-pointer group">
                     <input className="peer sr-only" type="checkbox" />
                     <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-nordic-muted text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
                       <span className="material-icons text-lg text-nordic-muted/60 group-hover:text-nordic-muted peer-checked:text-mosque">local_parking</span>
-                      Parking
+                      {dictionary.common.parking}
                     </div>
                   </label>
                   <label className="cursor-pointer group">
                     <input className="peer sr-only" type="checkbox" />
                     <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-nordic-muted text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
                       <span className="material-icons text-lg text-nordic-muted/60 group-hover:text-nordic-muted peer-checked:text-mosque">ac_unit</span>
-                      Air Conditioning
+                      {dictionary.common.ac}
                     </div>
                   </label>
                   <label className="cursor-pointer group">
                     <input className="peer sr-only" type="checkbox" />
                     <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-nordic-muted text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
                       <span className="material-icons text-lg text-nordic-muted/60 group-hover:text-nordic-muted peer-checked:text-mosque">wifi</span>
-                      High-speed Wifi
+                      {dictionary.common.wifi}
                     </div>
                   </label>
                   <label className="cursor-pointer group">
                     <input className="peer sr-only" type="checkbox" />
                     <div className="h-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-nordic-muted text-sm flex items-center justify-center gap-2 transition-all hover:border-gray-300 peer-checked:border-mosque peer-checked:bg-mosque/5 peer-checked:text-mosque">
                       <span className="material-icons text-lg text-nordic-muted/60 group-hover:text-nordic-muted peer-checked:text-mosque">deck</span>
-                      Patio / Terrace
+                      {dictionary.common.patio}
                     </div>
                   </label>
                 </div>
@@ -308,13 +309,13 @@ export default function FiltersModal() {
                 onClick={handleClear}
                 className="text-sm font-medium text-nordic-muted hover:text-nordic-dark transition-colors underline decoration-gray-300 underline-offset-4"
               >
-                Clear all filters
+                {dictionary.filters.clearAll}
               </button>
               <button
                 onClick={handleApply}
                 className="bg-mosque hover:bg-mosque/90 text-white px-8 py-3 rounded-lg font-medium shadow-lg shadow-mosque/30 transition-all hover:shadow-mosque/40 flex items-center gap-2 transform active:scale-95"
               >
-                Apply Filters
+                {dictionary.filters.apply}
                 <span className="material-icons text-sm">arrow_forward</span>
               </button>
             </footer>

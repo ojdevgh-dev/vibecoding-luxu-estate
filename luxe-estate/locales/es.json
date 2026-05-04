@@ -1,0 +1,88 @@
+{
+  "navbar": {
+    "buy": "Comprar",
+    "rent": "Alquilar",
+    "sell": "Vender",
+    "savedHomes": "Guardados"
+  },
+  "home": {
+    "heroTitle": "Encuentra tu",
+    "heroSanctuary": "santuario",
+    "featuredTitle": "Colecciones Destacadas",
+    "featuredSubtitle": "Propiedades seleccionadas para el ojo exigente.",
+    "viewAll": "Ver todas",
+    "searchResults": "Resultados de búsqueda",
+    "newInMarket": "Nuevas en el mercado",
+    "foundProperties": "Se encontraron {count} propiedades que coinciden con tu criterio.",
+    "freshOpportunities": "Nuevas propiedades agregadas esta semana.",
+    "noPropertiesTitle": "No se encontraron propiedades",
+    "noPropertiesDesc": "Intenta ajustar tus filtros o criterios de búsqueda."
+  },
+  "propertyDetails": {
+    "topRatedAgent": "Agente Mejor Calificado",
+    "scheduleVisit": "Agendar Visita",
+    "contactAgent": "Contactar Agente",
+    "propertyFeatures": "Características",
+    "squareMeters": "Metros Cuadrados",
+    "bedrooms": "Habitaciones",
+    "bathrooms": "Baños",
+    "garage": "Cochera",
+    "aboutThisHome": "Acerca de esta propiedad",
+    "description": "Experimenta el lujo moderno en esta casa arquitectónicamente impresionante ubicada en el corazón de {location}. Diseñada con un énfasis en la vida interior-exterior, la residencia cuenta con paredes de vidrio de piso a techo que inundan los interiores con luz natural.",
+    "readMore": "Leer más",
+    "amenities": "Comodidades",
+    "amenitySmartHome": "Sistema de Casa Inteligente",
+    "amenityPool": "Piscina",
+    "amenityHeating": "Calefacción y Refrigeración Central",
+    "amenityEV": "Carga para Vehículos Eléctricos",
+    "estimatedPayment": "Pago Estimado",
+    "startingFrom": "Desde",
+    "withDownPayment": "con 20% de enganche",
+    "calculateMortgage": "Calcular Hipoteca",
+    "home": "Inicio"
+  },
+  "filters": {
+    "title": "Filtros",
+    "locationLabel": "Ubicación",
+    "locationPlaceholder": "Ciudad, vecindario o dirección",
+    "priceRange": "Rango de Precios",
+    "minPrice": "Precio Mínimo",
+    "maxPrice": "Precio Máximo",
+    "propertyType": "Tipo de Propiedad",
+    "anyType": "Cualquier Tipo",
+    "bedrooms": "Habitaciones",
+    "bathrooms": "Baños",
+    "amenities": "Amenidades y Características",
+    "clearAll": "Limpiar todos los filtros",
+    "apply": "Aplicar Filtros",
+    "any": "Cualquiera",
+    "searchPlaceholder": "Buscar por ciudad, vecindario o dirección..."
+  },
+  "common": {
+    "search": "Buscar",
+    "all": "Todos",
+    "house": "Casa",
+    "apartment": "Apartamento",
+    "villa": "Villa",
+    "penthouse": "Penthouse",
+    "condo": "Condo",
+    "townhouse": "Casa de Ciudad",
+    "gym": "Gimnasio",
+    "parking": "Estacionamiento",
+    "ac": "Aire Acondicionado",
+    "wifi": "Wifi de alta velocidad",
+    "patio": "Patio / Terraza"
+  },
+  "statusFilter": {
+    "all": "Todos los Estados",
+    "sale": "En Venta",
+    "rent": "En Alquiler"
+  },
+  "propertyCard": {
+    "exclusive": "Exclusivo",
+    "newArrival": "Recién Llegada",
+    "beds": "Habitaciones",
+    "baths": "Baños",
+    "perMonth": "/mes"
+  }
+}

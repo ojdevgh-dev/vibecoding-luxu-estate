@@ -4,6 +4,9 @@ import MapClientWrapper from "../../components/MapClientWrapper";
 import PropertyGallery from "../../components/PropertyGallery";
 import { notFound } from "next/navigation";
 import type { Property, PropertyImage } from "../../../lib/supabase/types";
+import { cookies } from "next/headers";
+import { getDictionary } from "../../../lib/i18n/dictionaries";
+import { i18n, Locale } from "../../../lib/i18n/config";
 
 // Initialize Supabase client
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -16,6 +19,11 @@ export default async function PropertyDetailsPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  const cookieStore = await cookies();
+  const localeCookie = cookieStore.get('NEXT_LOCALE')?.value as Locale | undefined;
+  const locale = localeCookie && i18n.locales.includes(localeCookie) ? localeCookie : i18n.defaultLocale;
+  const dictionary = await getDictionary(locale);
 
   // Fetch the property by slug
   const { data: propertyData, error } = await supabase
@@ -58,15 +66,15 @@ export default async function PropertyDetailsPage({
             </Link>
             <div className="hidden md:flex items-center space-x-10">
               <Link className="relative text-sm font-semibold text-nordic hover:text-mosque transition-colors py-2" href="/">
-                Home
+                {dictionary.propertyDetails.home}
               </Link>
               <Link className="relative text-sm font-semibold text-nordic hover:text-mosque transition-colors py-2" href="#">
-                Buy
+                {dictionary.navbar.buy}
                 <span className="absolute bottom-0 left-0 w-full h-0.5 bg-mosque"></span>
               </Link>
-              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">Rent</Link>
-              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">Sell</Link>
-              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">Saved Homes</Link>
+              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">{dictionary.navbar.rent}</Link>
+              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">{dictionary.navbar.sell}</Link>
+              <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">{dictionary.navbar.savedHomes}</Link>
             </div>
             <div className="flex items-center gap-2">
               <button className="p-2 text-nordic hover:text-mosque transition-colors">
@@ -110,7 +118,7 @@ export default async function PropertyDetailsPage({
                     <h3 className="font-semibold text-nordic">Sarah Jenkins</h3>
                     <div className="flex items-center gap-1 text-xs text-mosque font-medium">
                       <span className="material-icons text-[14px]">star</span>
-                      <span>Top Rated Agent</span>
+                      <span>{dictionary.propertyDetails.topRatedAgent}</span>
                     </div>
                   </div>
                   <div className="ml-auto flex gap-2">
@@ -125,11 +133,11 @@ export default async function PropertyDetailsPage({
                 <div className="space-y-3">
                   <button className="w-full bg-mosque hover:bg-primary-hover text-white py-4 px-6 rounded-lg font-medium transition-all shadow-lg shadow-mosque/20 flex items-center justify-center gap-2 group">
                     <span className="material-icons text-xl group-hover:scale-110 transition-transform">calendar_today</span>
-                    Schedule Visit
+                    {dictionary.propertyDetails.scheduleVisit}
                   </button>
                   <button className="w-full bg-transparent border border-nordic/10 hover:border-mosque text-nordic/80 hover:text-mosque py-4 px-6 rounded-lg font-medium transition-all flex items-center justify-center gap-2">
                     <span className="material-icons text-xl">mail_outline</span>
-                    Contact Agent
+                    {dictionary.propertyDetails.contactAgent}
                   </button>
                 </div>
               </div>
@@ -145,65 +153,65 @@ export default async function PropertyDetailsPage({
 
         <div className="lg:col-span-8 lg:row-start-2 lg:-mt-8 space-y-8">
           <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5 lg:w-[65.5%]">
-            <h2 className="text-lg font-semibold mb-6 text-nordic">Property Features</h2>
+            <h2 className="text-lg font-semibold mb-6 text-nordic">{dictionary.propertyDetails.propertyFeatures}</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                 <span className="material-icons text-mosque text-2xl mb-2">square_foot</span>
                 <span className="text-xl font-bold text-nordic">{property.area}</span>
-                <span className="text-xs uppercase tracking-wider text-nordic/50">Square Meters</span>
+                <span className="text-xs uppercase tracking-wider text-nordic/50">{dictionary.propertyDetails.squareMeters}</span>
               </div>
               <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                 <span className="material-icons text-mosque text-2xl mb-2">bed</span>
                 <span className="text-xl font-bold text-nordic">{property.beds}</span>
-                <span className="text-xs uppercase tracking-wider text-nordic/50">Bedrooms</span>
+                <span className="text-xs uppercase tracking-wider text-nordic/50">{dictionary.propertyDetails.bedrooms}</span>
               </div>
               <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                 <span className="material-icons text-mosque text-2xl mb-2">shower</span>
                 <span className="text-xl font-bold text-nordic">{property.baths}</span>
-                <span className="text-xs uppercase tracking-wider text-nordic/50">Bathrooms</span>
+                <span className="text-xs uppercase tracking-wider text-nordic/50">{dictionary.propertyDetails.bathrooms}</span>
               </div>
               <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                 <span className="material-icons text-mosque text-2xl mb-2">directions_car</span>
                 <span className="text-xl font-bold text-nordic">2</span>
-                <span className="text-xs uppercase tracking-wider text-nordic/50">Garage</span>
+                <span className="text-xs uppercase tracking-wider text-nordic/50">{dictionary.propertyDetails.garage}</span>
               </div>
             </div>
           </div>
 
           <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5 lg:w-[65.5%]">
-            <h2 className="text-lg font-semibold mb-4 text-nordic">About this home</h2>
+            <h2 className="text-lg font-semibold mb-4 text-nordic">{dictionary.propertyDetails.aboutThisHome}</h2>
             <div className="prose prose-slate max-w-none text-nordic/70 leading-relaxed">
               <p className="mb-4">
                 {property.title}
               </p>
               <p>
-                Experience modern luxury in this architecturally stunning home located in the heart of {property.location}. Designed with an emphasis on indoor-outdoor living, the residence features floor-to-ceiling glass walls that flood the interiors with natural light.
+                {dictionary.propertyDetails.description.replace('{location}', property.location)}
               </p>
             </div>
             <button className="mt-4 text-mosque font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
-              Read more
+              {dictionary.propertyDetails.readMore}
               <span className="material-icons text-sm">arrow_forward</span>
             </button>
           </div>
 
           <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5 lg:w-[65.5%]">
-            <h2 className="text-lg font-semibold mb-6 text-nordic">Amenities</h2>
+            <h2 className="text-lg font-semibold mb-6 text-nordic">{dictionary.propertyDetails.amenities}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
               <div className="flex items-center gap-3 text-nordic/70">
                 <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                <span>Smart Home System</span>
+                <span>{dictionary.propertyDetails.amenitySmartHome}</span>
               </div>
               <div className="flex items-center gap-3 text-nordic/70">
                 <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                <span>Swimming Pool</span>
+                <span>{dictionary.propertyDetails.amenityPool}</span>
               </div>
               <div className="flex items-center gap-3 text-nordic/70">
                 <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                <span>Central Heating & Cooling</span>
+                <span>{dictionary.propertyDetails.amenityHeating}</span>
               </div>
               <div className="flex items-center gap-3 text-nordic/70">
                 <span className="material-icons text-mosque/60 text-sm">check_circle</span>
-                <span>Electric Vehicle Charging</span>
+                <span>{dictionary.propertyDetails.amenityEV}</span>
               </div>
             </div>
           </div>
@@ -214,12 +222,12 @@ export default async function PropertyDetailsPage({
                 <span className="material-icons">calculate</span>
               </div>
               <div>
-                <h3 className="font-semibold text-nordic">Estimated Payment</h3>
-                <p className="text-sm text-nordic/60">Starting from <strong className="text-mosque">${(property.price * 0.005).toLocaleString()}/mo</strong> with 20% down</p>
+                <h3 className="font-semibold text-nordic">{dictionary.propertyDetails.estimatedPayment}</h3>
+                <p className="text-sm text-nordic/60">{dictionary.propertyDetails.startingFrom} <strong className="text-mosque">${(property.price * 0.005).toLocaleString()}/mo</strong> {dictionary.propertyDetails.withDownPayment}</p>
               </div>
             </div>
             <button className="whitespace-nowrap px-4 py-2 bg-white border border-nordic/10 rounded-lg text-sm font-semibold hover:border-mosque transition-colors text-nordic">
-              Calculate Mortgage
+              {dictionary.propertyDetails.calculateMortgage}
             </button>
           </div>
         </div>
