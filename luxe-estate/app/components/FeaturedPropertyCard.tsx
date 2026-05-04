@@ -34,7 +34,7 @@ export default function FeaturedPropertyCard({ property }: { property: Property 
         <div className="flex justify-between items-start mb-2">
           <div>
             <h3 className="text-xl font-medium text-nordic-dark group-hover:text-mosque transition-colors">
-              {property.title}
+              {(dictionary as any).propertyNames?.[property.title] || property.title}
             </h3>
             <p className="text-nordic-muted text-sm flex items-center gap-1 mt-1">
               <span className="material-icons text-sm">place</span> {property.location}

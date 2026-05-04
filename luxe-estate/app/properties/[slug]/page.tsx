@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
+import LanguageSelector from "../../components/LanguageSelector";
 import MapClientWrapper from "../../components/MapClientWrapper";
 import PropertyGallery from "../../components/PropertyGallery";
 import { notFound } from "next/navigation";
@@ -77,6 +78,7 @@ export default async function PropertyDetailsPage({
               <Link className="text-sm font-semibold text-nordic/70 hover:text-mosque transition-colors py-2" href="#">{dictionary.navbar.savedHomes}</Link>
             </div>
             <div className="flex items-center gap-2">
+              <LanguageSelector />
               <button className="p-2 text-nordic hover:text-mosque transition-colors">
                 <span className="material-symbols-outlined">search</span>
               </button>
@@ -105,7 +107,10 @@ export default async function PropertyDetailsPage({
             <div className="sticky top-28 space-y-6">
               <div className="bg-white p-6 rounded-xl shadow-sm border border-mosque/5">
                 <div className="mb-4">
-                  <h1 className="text-4xl font-display font-light text-nordic mb-2">${property.price.toLocaleString()}</h1>
+                  <h1 className="text-5xl font-display font-semibold text-nordic mb-3">
+                    {(dictionary as any).propertyNames?.[property.title] || property.title}
+                  </h1>
+                  <div className="text-3xl font-light text-mosque mb-2">${property.price.toLocaleString()}</div>
                   <p className="text-nordic/60 font-medium flex items-center gap-1">
                     <span className="material-icons text-mosque text-sm">location_on</span>
                     {property.location}
@@ -181,8 +186,8 @@ export default async function PropertyDetailsPage({
           <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5 lg:w-[65.5%]">
             <h2 className="text-lg font-semibold mb-4 text-nordic">{dictionary.propertyDetails.aboutThisHome}</h2>
             <div className="prose prose-slate max-w-none text-nordic/70 leading-relaxed">
-              <p className="mb-4">
-                {property.title}
+              <p className="mb-4 font-medium text-lg">
+                {(dictionary as any).propertyNames?.[property.title] || property.title}
               </p>
               <p>
                 {dictionary.propertyDetails.description.replace('{location}', property.location)}
@@ -236,7 +241,7 @@ export default async function PropertyDetailsPage({
       <footer className="bg-white border-t border-slate-200 mt-12 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-sm text-nordic/50">
-            © 2026 LuxeEstate Inc. All rights reserved.
+            © 2026 LuxeEstate Inc. {dictionary.propertyDetails.home === "Inicio" ? "Todos los derechos reservados." : dictionary.propertyDetails.home === "Accueil" ? "Tous droits réservés." : "All rights reserved."}
           </div>
           <div className="flex gap-6">
             <a className="text-nordic/40 hover:text-mosque transition-colors" href="#">

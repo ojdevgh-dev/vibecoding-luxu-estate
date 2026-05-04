@@ -35,7 +35,7 @@ export default function MarketPropertyCard({ property }: { property: Property })
           </h3>
         </div>
         <h4 className="text-nordic-dark font-medium truncate mb-1">
-          {property.title}
+          {(dictionary as any).propertyNames?.[property.title] || property.title}
         </h4>
         <p className="text-nordic-muted text-xs mb-4">{property.location}</p>
         <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
