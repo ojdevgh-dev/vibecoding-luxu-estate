@@ -11,7 +11,8 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
 
   // We fetch the user using getUser to avoid security warnings with getSession
   const { data: { user } } = await supabase.auth.getUser();
-  const userName = user?.email?.split('@')[0] || "Admin";
+  const userName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || "Admin";
+  const avatarUrl = user?.user_metadata?.avatar_url;
 
   // Pagination logic
   const page = parseInt(searchParams.page || '1', 10);
@@ -77,7 +78,7 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
               <button className="p-2 rounded-full text-gray-400 hover:text-mosque hover:bg-mosque/5 transition-colors">
                 <span className="material-icons text-xl">notifications_none</span>
               </button>
-              <AdminUserMenu userName={userName} userRole="Administrator" />
+              <AdminUserMenu userName={userName} userRole="Administrator" avatarUrl={avatarUrl} />
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { createClient } from "../../../lib/supabase/client";
 import { useRouter } from "next/navigation";
 
-export default function AdminUserMenu({ userName = "Admin User", userRole = "Premium Account" }) {
+export default function AdminUserMenu({ userName = "Admin User", userRole = "Premium Account", avatarUrl }: { userName?: string, userRole?: string, avatarUrl?: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const supabase = createClient();
@@ -38,7 +38,11 @@ export default function AdminUserMenu({ userName = "Admin User", userRole = "Pre
         onClick={() => setIsOpen(!isOpen)}
         className="h-9 w-9 flex items-center justify-center rounded-full bg-mosque text-white overflow-hidden ring-2 ring-white hover:ring-mosque/20 transition-all focus:outline-none"
       >
-        {initial}
+        {avatarUrl ? (
+          <img src={avatarUrl} alt={userName} className="h-full w-full object-cover" />
+        ) : (
+          initial
+        )}
       </button>
 
       {isOpen && (

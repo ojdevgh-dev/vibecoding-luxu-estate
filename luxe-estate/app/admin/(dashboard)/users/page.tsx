@@ -10,7 +10,8 @@ export default async function UsersAdminPage() {
   
   // We fetch the user using getUser to avoid security warnings with getSession
   const { data: { user } } = await supabase.auth.getUser();
-  const userName = user?.email?.split('@')[0] || "Admin";
+  const userName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || "Admin";
+  const avatarUrl = user?.user_metadata?.avatar_url;
 
   const { data: users, error } = await supabase.rpc("get_users_for_admin");
 
@@ -42,7 +43,7 @@ export default async function UsersAdminPage() {
               <span className="material-symbols-outlined text-xl">notifications</span>
               <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
             </button>
-            <AdminUserMenu userName={userName} userRole="Administrator" />
+            <AdminUserMenu userName={userName} userRole="Administrator" avatarUrl={avatarUrl} />
           </div>
         </div>
       </nav>
@@ -64,9 +65,8 @@ export default async function UsersAdminPage() {
                 type="text" 
               />
             </div>
-            <button className="inline-flex items-center justify-center px-4 py-2.5 border border-mosque text-sm font-medium rounded-lg text-mosque bg-transparent hover:bg-mosque/5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-mosque transition-colors whitespace-nowrap">
-              <span className="material-icons text-lg mr-2">add</span>
-              Add User
+            <button className="bg-mosque hover:bg-mosque/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-mosque/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2 whitespace-nowrap">
+              <span className="material-icons text-base">add</span> Add User
             </button>
           </div>
         </div>
