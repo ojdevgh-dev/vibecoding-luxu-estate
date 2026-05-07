@@ -4,7 +4,7 @@ import MarketPropertyCard from "./components/MarketPropertyCard";
 import Pagination from "./components/Pagination";
 import SearchSection from "./components/SearchSection";
 import StatusFilter from "./components/StatusFilter";
-import { supabase } from "../lib/supabase/server";
+import { createServerSupabase } from "../lib/supabase/server";
 import type { Property } from "../lib/supabase/types";
 import { cookies } from "next/headers";
 import { getDictionary } from "../lib/i18n/dictionaries";
@@ -23,6 +23,18 @@ export default async function Home({
   const localeCookie = cookieStore.get('NEXT_LOCALE')?.value as Locale | undefined;
   const locale = localeCookie && i18n.locales.includes(localeCookie) ? localeCookie : i18n.defaultLocale;
   const dictionary = await getDictionary(locale);
+  const supabase = await createServerSupabase();
+  const { data: { user } } = await supabase.auth.getUser();
+  
+  let isAdmin = false;
+  if (user) {
+    const { data: roleData } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.id)
+      .single();
+    isAdmin = roleData?.role === 'admin';
+  }
   
   const pageParam = params.page;
   const currentPage = Math.max(1, parseInt(pageParam ?? "1", 10));
@@ -95,7 +107,8 @@ export default async function Home({
 
   return (
     <>
-      <Navbar />
+      <Navbar user={user} isAdmin={isAdmin} />
+
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <section className="py-12 md:py-16">
           <div className="max-w-3xl mx-auto text-center space-y-8">

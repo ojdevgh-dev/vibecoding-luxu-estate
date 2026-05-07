@@ -122,5 +122,15 @@
     "City Center Apartment": "City Center Apartment",
     "Luxury Condo in Downtown": "Luxury Condo in Downtown",
     "Seaside Mansion": "Seaside Mansion"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithGitHub": "Continue with GitHub",
+    "welcome": "Welcome to LuxeEstate",
+    "unlock": "Unlock exclusive properties worldwide.",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up"
   }
 }

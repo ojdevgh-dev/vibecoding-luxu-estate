@@ -122,5 +122,15 @@
     "City Center Apartment": "Appartement en Centre-Ville",
     "Luxury Condo in Downtown": "Condo de Luxe au Centre-Ville",
     "Seaside Mansion": "Manoir en Bord de Mer"
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "continueWithGoogle": "Continuer avec Google",
+    "continueWithGitHub": "Continuer avec GitHub",
+    "welcome": "Bienvenue chez LuxeEstate",
+    "unlock": "Débloquez des propriétés exclusives dans le monde entier.",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "signUp": "S'inscrire"
   }
 }
