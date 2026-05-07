@@ -1,17 +1,29 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useRef, useEffect } from "react";
 import { updateUserRole } from "./actions";
 
 export default function RoleSelect({ userId, initialRole }: { userId: string; initialRole: string }) {
   const [isPending, startTransition] = useTransition();
   const [role, setRole] = useState(initialRole);
   const [error, setError] = useState<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newRole = e.target.value;
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleRoleChange = (newRole: string) => {
     setRole(newRole);
     setError(null);
+    setIsOpen(false);
 
     startTransition(async () => {
       const result = await updateUserRole(userId, newRole);
@@ -22,29 +34,54 @@ export default function RoleSelect({ userId, initialRole }: { userId: string; in
     });
   };
 
+  const getRoleLabel = (r: string) => {
+    switch (r) {
+      case 'admin': return 'Administrator';
+      case 'user': return 'User';
+      default: return r;
+    }
+  };
+
   return (
-    <div className="flex flex-col items-end gap-1">
-      <div className="relative">
-        <select
-          value={role}
-          onChange={handleChange}
-          disabled={isPending}
-          className={`appearance-none bg-white border ${
-            error ? 'border-red-300 focus:ring-red-500' : 'border-gray-200 focus:ring-mosque'
-          } text-sm rounded-lg focus:ring-2 focus:border-transparent block w-32 px-3 py-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
-        >
-          <option value="user">User</option>
-          <option value="admin">Admin</option>
-        </select>
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
-          {isPending ? (
-            <span className="material-icons text-sm animate-spin">refresh</span>
-          ) : (
-            <span className="material-icons text-sm">expand_more</span>
-          )}
+    <div className="flex flex-col items-end gap-1 relative" ref={dropdownRef}>
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        disabled={isPending}
+        className="inline-flex items-center px-4 py-2 border border-nordic-dark/10 bg-white shadow-sm text-xs font-medium rounded-lg text-nordic-dark hover:bg-nordic-dark hover:text-white focus:outline-none transition-colors w-full md:w-auto justify-center disabled:opacity-50"
+      >
+        {isPending ? 'Updating...' : 'Change Role'}
+        <span className={`material-icons text-[16px] ml-2 transition-transform ${isOpen ? 'rotate-180' : ''}`}>
+          {isPending ? 'refresh' : 'expand_more'}
+        </span>
+      </button>
+
+      {isOpen && (
+        <div className="absolute top-full right-0 mt-2 w-48 rounded-lg shadow-dropdown bg-mosque ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden z-50 origin-top-right animate-fade-in-down">
+          <div className="py-1" role="menu">
+            <button
+              onClick={() => handleRoleChange('admin')}
+              className={`w-full text-left group flex items-center px-4 py-3 text-xs transition-colors ${role === 'admin' ? 'bg-white/20 text-white font-medium' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}
+              role="menuitem"
+            >
+              <span className={`material-icons text-sm mr-3 ${role === 'admin' ? 'text-white' : 'text-white/50 group-hover:text-white'}`}>
+                shield
+              </span>
+              Administrator
+            </button>
+            <button
+              onClick={() => handleRoleChange('user')}
+              className={`w-full text-left group flex items-center px-4 py-3 text-xs transition-colors ${role === 'user' ? 'bg-white/20 text-white font-medium' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}
+              role="menuitem"
+            >
+              <span className={`material-icons text-sm mr-3 ${role === 'user' ? 'text-white' : 'text-white/50 group-hover:text-white'}`}>
+                person
+              </span>
+              User
+            </button>
+          </div>
         </div>
-      </div>
-      {error && <span className="text-xs text-red-500">{error}</span>}
+      )}
+      {error && <span className="absolute top-[120%] right-0 text-xs text-red-500 whitespace-nowrap bg-white px-2 py-1 shadow-sm rounded border border-red-100 z-50">{error}</span>}
     </div>
   );
 }
