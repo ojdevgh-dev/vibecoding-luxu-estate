@@ -63,9 +63,13 @@ export default async function Home({
   let query = supabase
     .from("properties")
     .select("*", { count: "exact" })
-    .eq("is_featured", "FALSE")
+    .eq("is_active", true)
     .order("created_at", { ascending: true })
     .range(offset, offset + PAGE_SIZE - 1);
+
+  if (!hasActiveFilters) {
+    query = query.eq("is_featured", "FALSE");
+  }
 
   if (q) {
     // Filter by title or location
@@ -99,6 +103,7 @@ export default async function Home({
       .from("properties")
       .select("*")
       .eq("is_featured", "TRUE")
+      .eq("is_active", true)
       .order("created_at", { ascending: true });
     featuredProperties = data as Property[];
   }

@@ -1,4 +1,5 @@
 import { createServerSupabase } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import AdminUserMenu from "../AdminUserMenu";
 import AdminPropertySearch from "./AdminPropertySearch";
@@ -13,6 +14,18 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
   const { data: { user } } = await supabase.auth.getUser();
   const userName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || "Admin";
   const avatarUrl = user?.user_metadata?.avatar_url;
+
+  async function togglePropertyStatus(formData: FormData) {
+    "use server";
+    const supabaseAction = await createServerSupabase();
+    const id = formData.get("id") as string;
+    const isActiveStr = formData.get("isActive") as string;
+    const isActive = isActiveStr === "true";
+    
+    await supabaseAction.from("properties").update({ is_active: !isActive }).eq("id", id);
+    revalidatePath("/admin/properties");
+    revalidatePath("/");
+  }
 
   // Pagination logic
   const page = parseInt(searchParams.page || '1', 10);
@@ -54,10 +67,10 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
           <div className="flex justify-between h-16">
             {/* Logo & Primary Nav */}
             <div className="flex">
-              <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+              <Link href="/" className="flex-shrink-0 flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
                 <span className="material-symbols-outlined text-mosque text-2xl">apartment</span>
                 <span className="font-bold text-lg text-nordic-dark tracking-tight">LuxeEstate</span>
-              </div>
+              </Link>
               <div className="hidden md:ml-10 md:flex md:space-x-8">
                 <Link className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-mosque hover:border-mosque/30 transition-colors" href="/admin/properties">
                   Dashboard
@@ -146,9 +159,9 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
 
           {/* Dynamic List Items */}
           {properties?.map((property) => {
-            const isActive = property.status === 'FOR SALE' || property.status === 'FOR RENT';
+            const isForSaleOrRent = property.status === 'FOR SALE' || property.status === 'FOR RENT';
             return (
-              <div key={property.id} className="group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-gray-100 hover:bg-background-light transition-colors items-center">
+              <div key={property.id} className={`group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-gray-100 transition-all duration-300 items-center ${!property.is_active ? 'opacity-60 grayscale-[0.5] bg-gray-50/50 hover:bg-gray-100/50' : 'hover:bg-background-light'}`}>
                 {/* Property Details */}
                 <Link href={`/admin/properties/${property.id}/edit`} className="col-span-12 md:col-span-6 flex gap-4 items-center">
                   <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
@@ -159,9 +172,14 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
                         <span className="material-icons text-sm">image</span>
                       </div>
                     )}
+                    {!property.is_active && (
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center backdrop-blur-[1px]">
+                        <span className="material-icons text-white text-xl">visibility_off</span>
+                      </div>
+                    )}
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-nordic-dark group-hover:text-mosque transition-colors cursor-pointer">{property.title}</h3>
+                    <h3 className={`text-lg font-bold group-hover:text-mosque transition-colors cursor-pointer ${!property.is_active ? 'text-gray-500 line-through' : 'text-nordic-dark'}`}>{property.title}</h3>
                     <p className="text-sm text-gray-500">{property.location}</p>
                     <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-400">
                       <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bed</span> {property.bedrooms || '-'} Beds</span>
@@ -182,25 +200,42 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
                 </div>
                 
                 {/* Status */}
-                <div className="col-span-6 md:col-span-2">
-                  {isActive ? (
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-of-green text-mosque border border-mosque/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-mosque mr-1.5"></span>
-                      {property.status}
-                    </span>
+                <div className="col-span-6 md:col-span-2 flex flex-col gap-1 items-start">
+                  {property.is_active ? (
+                    isForSaleOrRent ? (
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-of-green text-mosque border border-mosque/10">
+                        <span className="w-1.5 h-1.5 rounded-full bg-mosque mr-1.5"></span>
+                        {property.status}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gray-500 mr-1.5"></span>
+                        {property.status || 'Unknown'}
+                      </span>
+                    )
                   ) : (
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-500 mr-1.5"></span>
-                      {property.status || 'Unknown'}
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-600 border border-red-100">
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-500 mr-1.5"></span>
+                      Inactive
                     </span>
                   )}
                 </div>
                 
                 {/* Actions */}
                 <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
-                  <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all tooltip-trigger" title="Delete Property">
-                    <span className="material-icons text-xl">delete_outline</span>
-                  </button>
+                  <form action={togglePropertyStatus}>
+                    <input type="hidden" name="id" value={property.id} />
+                    <input type="hidden" name="isActive" value={String(property.is_active)} />
+                    <button 
+                      type="submit" 
+                      className={`p-2 rounded-lg transition-all tooltip-trigger ${property.is_active ? 'text-gray-400 hover:text-orange-600 hover:bg-orange-50' : 'text-gray-400 hover:text-green-600 hover:bg-green-50'}`}
+                      title={property.is_active ? "Deactivate Property" : "Activate Property"}
+                    >
+                      <span className="material-icons text-xl">
+                        {property.is_active ? 'visibility_off' : 'visibility'}
+                      </span>
+                    </button>
+                  </form>
                 </div>
               </div>
             );

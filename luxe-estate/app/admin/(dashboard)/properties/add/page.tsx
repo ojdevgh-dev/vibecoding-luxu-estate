@@ -17,10 +17,10 @@ export default async function AddPropertyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex">
-              <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+              <Link href="/" className="flex-shrink-0 flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
                 <span className="material-symbols-outlined text-mosque text-2xl">apartment</span>
                 <span className="font-bold text-lg text-nordic-dark tracking-tight">LuxeEstate</span>
-              </div>
+              </Link>
             </div>
             <div className="flex items-center gap-4">
               <AdminUserMenu userName={userName} userRole="Administrator" avatarUrl={avatarUrl} />
