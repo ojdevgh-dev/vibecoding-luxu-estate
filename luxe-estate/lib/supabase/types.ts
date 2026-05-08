@@ -25,6 +25,10 @@ export type Property = {
   is_new: boolean;
   status: PropertyStatus;
   type: PropertyType;
+  description: string | null;
+  year_built: number | null;
+  parking: number | null;
+  amenities: string[] | null;
   created_at: string;
   property_images?: PropertyImage[];
 };

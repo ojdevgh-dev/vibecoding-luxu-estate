@@ -97,9 +97,9 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
             <button className="bg-white border border-gray-200 text-nordic-dark hover:bg-gray-50 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm inline-flex items-center gap-2 whitespace-nowrap">
               <span className="material-icons text-base">filter_list</span> Filter
             </button>
-            <button className="bg-mosque hover:bg-mosque/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-mosque/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2 whitespace-nowrap">
+            <Link href="/admin/properties/add" className="bg-mosque hover:bg-mosque/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-mosque/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2 whitespace-nowrap">
               <span className="material-icons text-base">add</span> Add New Property
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -150,7 +150,7 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
             return (
               <div key={property.id} className="group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-gray-100 hover:bg-background-light transition-colors items-center">
                 {/* Property Details */}
-                <div className="col-span-12 md:col-span-6 flex gap-4 items-center">
+                <Link href={`/admin/properties/${property.id}/edit`} className="col-span-12 md:col-span-6 flex gap-4 items-center">
                   <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200">
                     {property.image_url ? (
                       <img src={property.image_url} alt={property.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -171,7 +171,7 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
                       <span>{property.square_feet ? `${property.square_feet} sqft` : '-'}</span>
                     </div>
                   </div>
-                </div>
+                </Link>
                 
                 {/* Price */}
                 <div className="col-span-6 md:col-span-2">
@@ -198,9 +198,6 @@ export default async function PropertiesAdminPage(props: { searchParams: Promise
                 
                 {/* Actions */}
                 <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
-                  <button className="p-2 rounded-lg text-gray-400 hover:text-mosque hover:bg-hint-of-green/30 transition-all tooltip-trigger" title="Edit Property">
-                    <span className="material-icons text-xl">edit</span>
-                  </button>
                   <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all tooltip-trigger" title="Delete Property">
                     <span className="material-icons text-xl">delete_outline</span>
                   </button>
