@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Property, PropertyStatus, PropertyType, PropertyImage } from "@/lib/supabase/types";
-import PropertyMap from "@/app/components/PropertyMap";
+import MapClientWrapper from "@/app/components/MapClientWrapper";
 
 interface PropertyFormProps {
   property?: Property;
@@ -38,6 +38,8 @@ export default function PropertyForm({ property }: PropertyFormProps) {
     type: property?.type || "Apartment",
     description: property?.description || "",
     location: property?.location || "",
+    latitude: property?.latitude ?? "",
+    longitude: property?.longitude ?? "",
     area: property?.area || "",
     year_built: property?.year_built || "",
     beds: Math.floor(Number(property?.beds || 0)),
@@ -134,6 +136,8 @@ export default function PropertyForm({ property }: PropertyFormProps) {
         type: formData.type as PropertyType,
         description: formData.description,
         location: formData.location,
+        latitude: formData.latitude !== "" ? Number(formData.latitude) : null,
+        longitude: formData.longitude !== "" ? Number(formData.longitude) : null,
         area: Number(formData.area) || 0,
         year_built: formData.year_built ? Number(formData.year_built) : null,
         beds: Number(formData.beds),
@@ -472,8 +476,48 @@ export default function PropertyForm({ property }: PropertyFormProps) {
                 type="text"
               />
             </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1.5" htmlFor="latitude">
+                  <span className="flex items-center gap-1">
+                    <span className="material-icons text-xs text-mosque">explore</span>
+                    Latitude
+                  </span>
+                </label>
+                <input 
+                  className="w-full px-3 py-2 rounded-md border-gray-200 bg-gray-50 text-nordic-dark placeholder-gray-400 focus:ring-1 focus:ring-mosque focus:border-mosque focus:bg-white transition-all text-sm" 
+                  id="latitude" 
+                  value={formData.latitude}
+                  onChange={handleInputChange}
+                  placeholder="e.g. 19.4326" 
+                  type="number"
+                  step="any"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1.5" htmlFor="longitude">
+                  <span className="flex items-center gap-1">
+                    <span className="material-icons text-xs text-mosque">explore</span>
+                    Longitude
+                  </span>
+                </label>
+                <input 
+                  className="w-full px-3 py-2 rounded-md border-gray-200 bg-gray-50 text-nordic-dark placeholder-gray-400 focus:ring-1 focus:ring-mosque focus:border-mosque focus:bg-white transition-all text-sm" 
+                  id="longitude" 
+                  value={formData.longitude}
+                  onChange={handleInputChange}
+                  placeholder="e.g. -99.1332" 
+                  type="number"
+                  step="any"
+                />
+              </div>
+            </div>
             <div className="relative h-48 w-full rounded-lg overflow-hidden bg-gray-100 border border-gray-200 z-0">
-              <PropertyMap location={formData.location || "Location not set"} />
+              <MapClientWrapper 
+                location={formData.location || "Location not set"} 
+                latitude={formData.latitude !== "" ? Number(formData.latitude) : null}
+                longitude={formData.longitude !== "" ? Number(formData.longitude) : null}
+              />
             </div>
           </div>
         </div>

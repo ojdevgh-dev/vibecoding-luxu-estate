@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 
@@ -18,16 +18,28 @@ const icon = L.icon({
 
 interface PropertyMapProps {
   location: string;
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
-export default function PropertyMap({ location }: PropertyMapProps) {
+function MapUpdater({ position }: { position: [number, number] }) {
+  const map = useMap();
+  useEffect(() => {
+    map.setView(position, map.getZoom());
+  }, [position, map]);
+  return null;
+}
+
+export default function PropertyMap({ location, latitude, longitude }: PropertyMapProps) {
   const [isMounted, setIsMounted] = useState(false);
   
   // A simple geocoding fallback or default center. 
   // In a real app we'd have coordinates in the DB.
   // For this demo we'll center on a generic location 
   // or use the text for an API.
-  const position: [number, number] = [37.4419, -122.1430]; // Palo Alto example
+  const position: [number, number] = latitude && longitude 
+    ? [latitude, longitude] 
+    : [37.4419, -122.1430]; // Palo Alto example
 
   useEffect(() => {
     setIsMounted(true);
@@ -46,6 +58,7 @@ export default function PropertyMap({ location }: PropertyMapProps) {
           {location}
         </Popup>
       </Marker>
+      <MapUpdater position={position} />
     </MapContainer>
   );
 }

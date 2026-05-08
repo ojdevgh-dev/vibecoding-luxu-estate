@@ -29,6 +29,8 @@ export type Property = {
   year_built: number | null;
   parking: number | null;
   amenities: string[] | null;
+  latitude: number | null;
+  longitude: number | null;
   created_at: string;
   property_images?: PropertyImage[];
 };

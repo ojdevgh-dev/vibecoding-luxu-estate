@@ -11,8 +11,10 @@ const PropertyMap = dynamic(() => import("./PropertyMap"), {
 
 interface MapClientWrapperProps {
   location: string;
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
-export default function MapClientWrapper({ location }: MapClientWrapperProps) {
-  return <PropertyMap location={location} />;
+export default function MapClientWrapper({ location, latitude, longitude }: MapClientWrapperProps) {
+  return <PropertyMap location={location} latitude={latitude} longitude={longitude} />;
 }
